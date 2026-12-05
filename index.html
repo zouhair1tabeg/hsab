@@ -9,33 +9,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Mauve Palette - Light Mode */
-            --primary: #8b5cf6;
-            --primary-dark: #6d28d9;
-            --primary-light: #ede9fe;
-            --bg: #fdfcfd;
+            /* Red / Ruby Palette - Light Mode */
+            --primary: #e11d48; /* Deep Ruby / Rose 600 */
+            --primary-dark: #be123c; /* Rose 700 */
+            --primary-light: #fff1f2; /* Rose 50 */
+            --bg: #fdfdfd;
             --card-bg: #ffffff;
-            --text: #1e1b4b;
-            --text-light: #6366f1;
-            --border: #e0e7ff;
-            --shadow: rgba(0, 0, 0, 0.05);
-            --change-bg: #f5f3ff;
-            --change-border: #ddd6fe;
+            --text: #1f2937;
+            --text-light: #4b5563;
+            --border: #fecdd3; /* Rose 200 */
+            --shadow: rgba(225, 29, 72, 0.08);
+            --change-bg: #fff1f2;
+            --change-border: #fbcfe8;
         }
 
         [data-theme="dark"] {
-            /* Mauve Palette - Dark Mode */
-            --primary: #a78bfa;
-            --primary-dark: #c4b5fd;
-            --primary-light: #4c1d95;
-            --bg: #111827;
-            --card-bg: #1f2937;
-            --text: #f9fafb;
-            --text-light: #a5b4fc;
-            --border: #374151;
-            --shadow: rgba(0, 0, 0, 0.3);
-            --change-bg: #2e1065;
-            --change-border: #4c1d95;
+            /* Red / Ruby Palette - Dark Mode */
+            --primary: #fb7185; /* Rose 400 */
+            --primary-dark: #f43f5e; /* Rose 500 */
+            --primary-light: #4c0519; /* Rose 950 */
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-light: #cbd5e1;
+            --border: #4c0519;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --change-bg: #3f3f46;
+            --change-border: #52525b;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,12 +69,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-light);
         }
 
         header h1 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: var(--primary);
             margin: 0;
         }
 
@@ -84,6 +89,7 @@
             padding: 2rem;
             box-shadow: 0 10px 25px var(--shadow);
             margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
         }
 
         .converter-header {
@@ -93,14 +99,20 @@
             margin-bottom: 1.5rem;
         }
 
+        .converter-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
         .swap-btn {
             background: var(--primary-light);
-            border: none;
+            border: 1px solid var(--border);
             width: 40px;
             height: 40px;
             border-radius: 50%;
             cursor: pointer;
-            color: var(--primary-dark);
+            color: var(--primary);
             transition: all 0.3s ease;
             display: flex; align-items: center; justify-content: center;
         }
@@ -108,6 +120,7 @@
         .swap-btn:hover {
             background: var(--primary);
             color: white;
+            border-color: var(--primary);
             transform: rotate(180deg);
         }
 
@@ -139,11 +152,12 @@
 
         .input-wrapper .currency {
             position: absolute; right: 1rem; font-size: 1rem; font-weight: 600; color: var(--text-light);
-            background: var(--border); padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+            background: var(--primary-light); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border);
         }
 
         .result-section {
             background: var(--primary-light);
+            border: 1px solid var(--border);
             border-radius: 1rem;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
@@ -157,11 +171,11 @@
         }
 
         .result-value {
-            font-size: 2.25rem; font-weight: 700; color: var(--primary-dark);
+            font-size: 2.25rem; font-weight: 700; color: var(--primary);
             margin-bottom: 1rem; word-break: break-word; direction: ltr; text-align: center;
         }
 
-        .darija-section { background: var(--card-bg); border-radius: 0.75rem; padding: 1.25rem; }
+        .darija-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; }
 
         .darija-text {
             font-family: 'Noto Sans Arabic', sans-serif;
@@ -179,7 +193,8 @@
 
         .action-btn.primary { background: var(--primary); color: white; }
         .action-btn.primary:hover { background: var(--primary-dark); }
-        .action-btn.secondary { background: var(--border); color: var(--text); }
+        .action-btn.secondary { background: var(--primary-light); color: var(--text); border: 1px solid var(--border); }
+        .action-btn.secondary:hover { opacity: 0.9; }
 
         /* Toast */
         .toast {
@@ -192,10 +207,15 @@
 
         /* Change Calc */
         .change-card { border-top: 4px solid var(--primary); }
-        .change-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 1rem; }
+        .change-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 1rem; border: 1px solid var(--border); }
         .change-result-section { background: var(--change-bg); border: 2px solid var(--change-border); border-radius: 1rem; padding: 1.5rem; }
-        .change-primary-value { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); }
-        .change-words-box { background: var(--card-bg); border-radius: 0.75rem; padding: 1rem; text-align: center; }
+        .change-primary-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .change-words-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; text-align: center; }
+
+        @media (max-width: 480px) {
+            .container { padding: 1rem 0.75rem; }
+            .converter-card { padding: 1.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -210,7 +230,7 @@
         <div class="converter-card">
             <div class="converter-header">
                 <h2 id="converter-title">Dirhams to Ryals</h2>
-                <button class="swap-btn" id="swap-btn">
+                <button class="swap-btn" id="swap-btn" title="Swap direction">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/></svg>
                 </button>
             </div>
@@ -246,10 +266,10 @@
             </div>
             <div class="change-result-section" id="change-result-section">
                 <div id="change-status-msg" style="text-align:center; margin-bottom:0.5rem; font-weight:600;"></div>
-                <div id="change-amount-display" style="text-align:center; font-weight:700; font-size:1.5rem; color:var(--primary-dark);"></div>
+                <div id="change-amount-display" class="change-primary-value" style="text-align:center; margin-bottom:0.75rem; display:none;"></div>
                 <div class="change-words-box"><div class="change-darija-text" id="change-darija-text">-</div></div>
             </div>
-            <div class="actions">
+            <div class="actions" style="margin-top: 1.5rem;">
                 <button class="action-btn secondary" id="change-clear-btn">مسح</button>
                 <button class="action-btn primary" id="copy-change-btn">نسخ الصرف</button>
             </div>
@@ -261,7 +281,6 @@
     <script>
         // Theme Toggle
         const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
         const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', savedTheme);
         
@@ -278,6 +297,7 @@
         const customerAmountInput = document.getElementById('customer-amount-input');
         const resultValue = document.getElementById('result-value');
         const darijaArabic = document.getElementById('darija-arabic');
+        const toast = document.getElementById('toast');
         
         const darijaArabicUnits = ['', 'واحد', 'جوج', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
         const darijaArabicTens = ['', '', 'عشرين', 'تلاتين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'];
@@ -313,6 +333,12 @@
             return remainder === 0 ? m : `${m} و ${numberToDarijaArabic(remainder)}`;
         }
 
+        function showToast(msg) {
+            toast.querySelector('span').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
         function convert() {
             const amount = parseFloat(amountInput.value) || 0;
             const res = convertingFromDH ? amount * 20 : amount / 20;
@@ -326,12 +352,20 @@
             const change = cust - req;
             const msg = document.getElementById('change-status-msg'), disp = document.getElementById('change-amount-display'), dar = document.getElementById('change-darija-text');
             if(req === 0 && cust === 0) { msg.textContent = ''; disp.style.display = 'none'; dar.textContent = '-'; return; }
-            if(change < 0) { msg.textContent = `⚠️ ناقص ${Math.abs(change).toLocaleString()} ${convertingFromDH ? 'DH' : 'Ryal'}`; disp.style.display = 'none'; dar.textContent = '-'; }
-            else if(change === 0) { msg.textContent = '✓ المبلغ مضبوط'; disp.style.display = 'none'; dar.textContent = '-'; }
-            else { 
-                msg.textContent = 'الصرف:'; disp.style.display = 'block'; 
+            if(change < 0) { 
+                msg.textContent = `⚠️ ناقص ${Math.abs(change).toLocaleString()} ${convertingFromDH ? 'DH' : 'Ryal'}`; 
+                disp.style.display = 'none'; 
+                dar.textContent = '-'; 
+            } else if(change === 0) { 
+                msg.textContent = '✓ المبلغ مضبوط'; 
+                disp.style.display = 'none'; 
+                dar.textContent = '-'; 
+            } else { 
+                msg.textContent = 'الصرف:'; 
+                disp.style.display = 'block'; 
                 const ryal = convertingFromDH ? change * 20 : change;
-                disp.textContent = `${ryal.toLocaleString()} Ryal`;
+                const dh = convertingFromDH ? change : change / 20;
+                disp.textContent = `${ryal.toLocaleString()} Ryal (${dh.toLocaleString()} DH)`;
                 dar.textContent = `${numberToDarijaArabic(ryal)} ريال`;
             }
         }
@@ -343,11 +377,28 @@
             document.getElementById('customer-currency').textContent = convertingFromDH ? 'DH' : 'Ryal';
             convert(); 
         });
+
         amountInput.addEventListener('input', convert);
         customerAmountInput.addEventListener('input', calculateChange);
-        document.getElementById('clear-btn').addEventListener('click', () => { amountInput.value = ''; customerAmountInput.value = ''; convert(); });
-        document.getElementById('change-clear-btn').addEventListener('click', () => { customerAmountInput.value = ''; calculateChange(); });
-        document.getElementById('copy-btn').addEventListener('click', () => { navigator.clipboard.writeText(resultValue.textContent); });
+
+        document.getElementById('clear-btn').addEventListener('click', () => { 
+            amountInput.value = ''; customerAmountInput.value = ''; convert(); amountInput.focus(); 
+        });
+        document.getElementById('change-clear-btn').addEventListener('click', () => { 
+            customerAmountInput.value = ''; calculateChange(); customerAmountInput.focus(); 
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(`${resultValue.textContent} (${darijaArabic.textContent})`);
+            showToast('تم نسخ النتيجة!');
+        });
+
+        document.getElementById('copy-change-btn').addEventListener('click', () => {
+            const dar = document.getElementById('change-darija-text').textContent;
+            const disp = document.getElementById('change-amount-display').textContent;
+            navigator.clipboard.writeText(disp ? `${disp} (${dar})` : document.getElementById('change-status-msg').textContent);
+            showToast('تم نسخ الصرف!');
+        });
     </script>
 </body>
 </html>
