@@ -196,36 +196,6 @@
             text-align: center;
         }
 
-        .presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .preset-btn {
-            padding: 0.5rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--sand-dark);
-            background: var(--white);
-            border-radius: 2rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: var(--slate-light);
-        }
-
-        .preset-btn:hover {
-            border-color: var(--emerald);
-            color: var(--emerald-dark);
-        }
-
-        .preset-btn.active {
-            background: var(--emerald);
-            color: var(--white);
-            border-color: var(--emerald);
-        }
-
         .actions {
             display: flex;
             gap: 0.75rem;
@@ -451,16 +421,6 @@
                 </div>
             </div>
 
-            <div class="presets">
-                <button class="preset-btn" data-value="5">5 DH</button>
-                <button class="preset-btn" data-value="10">10 DH</button>
-                <button class="preset-btn" data-value="20">20 DH</button>
-                <button class="preset-btn" data-value="50">50 DH</button>
-                <button class="preset-btn" data-value="100">100 DH</button>
-                <button class="preset-btn" data-value="200">200 DH</button>
-                <button class="preset-btn" data-value="500">500 DH</button>
-            </div>
-
             <div class="result-section">
                 <div class="result-label">Result / النتيجة</div>
                 <div class="result-value" id="result-value">0 Ryal</div>
@@ -499,13 +459,6 @@
                     <input type="number" id="customer-amount-input" placeholder="0" step="0.01" min="0">
                     <span class="currency" id="customer-currency">DH</span>
                 </div>
-            </div>
-
-            <div class="presets">
-                <button class="preset-btn change-preset-btn" data-value="20">20</button>
-                <button class="preset-btn change-preset-btn" data-value="50">50</button>
-                <button class="preset-btn change-preset-btn" data-value="100">100</button>
-                <button class="preset-btn change-preset-btn" data-value="200">200</button>
             </div>
 
             <div class="change-result-section" id="change-result-section">
@@ -559,7 +512,6 @@
         const copyBtn = document.getElementById('copy-btn');
         const converterTitle = document.getElementById('converter-title');
         const fromCurrency = document.getElementById('from-currency');
-        const presetBtns = document.querySelectorAll('.preset-btn');
         const toast = document.getElementById('toast');
 
         // DOM Elements - Change Calculator
@@ -574,7 +526,6 @@
         const changeDarijaText = document.getElementById('change-darija-text');
         const changeClearBtn = document.getElementById('change-clear-btn');
         const copyChangeBtn = document.getElementById('copy-change-btn');
-        const changePresetBtns = document.querySelectorAll('.change-preset-btn');
 
         // Moroccan Darija Numbers - Arabic
         const darijaArabicUnits = ['', 'واحد', 'جوج', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
@@ -684,16 +635,6 @@
             const unitLabel = isDH ? 'DH' : 'Ryal';
             customerCurrency.textContent = unitLabel;
             customerLabel.textContent = isDH ? 'المبلغ المدفوع من الزبون' : 'المبلغ المدفوع بالريال';
-            
-            // Update presets to match the current mode
-            // Banknotes: 20 DH, 50 DH, 100 DH, 200 DH
-            const dhValues = [20, 50, 100, 200];
-            changePresetBtns.forEach((btn, index) => {
-                const dhVal = dhValues[index];
-                const value = isDH ? dhVal : dhVal * 20;
-                btn.dataset.value = value;
-                btn.textContent = `${formatNumber(value)} ${unitLabel}`;
-            });
         }
 
         // Calculate change
@@ -822,26 +763,7 @@
             convertingFromDH = !convertingFromDH;
             converterTitle.textContent = convertingFromDH ? 'Dirhams to Ryals' : 'Ryals to Dirhams';
             fromCurrency.textContent = convertingFromDH ? 'DH' : 'Ryal';
-            presetBtns.forEach(btn => btn.classList.remove('active'));
             convert();
-        }
-
-        // Set preset value for main converter
-        function setPresetValue(value) {
-            amountInput.value = value;
-            presetBtns.forEach(btn => {
-                btn.classList.toggle('active', parseFloat(btn.dataset.value) === value);
-            });
-            convert();
-        }
-
-        // Set preset value for change calculator
-        function setChangePresetValue(value) {
-            customerAmountInput.value = value;
-            changePresetBtns.forEach(btn => {
-                btn.classList.toggle('active', parseFloat(btn.dataset.value) === value);
-            });
-            calculateChange();
         }
 
         // Event Listeners - Main Converter
@@ -850,36 +772,19 @@
         clearBtn.addEventListener('click', () => {
             amountInput.value = '';
             customerAmountInput.value = '';
-            presetBtns.forEach(btn => btn.classList.remove('active'));
-            changePresetBtns.forEach(btn => btn.classList.remove('active'));
             convert();
             amountInput.focus();
         });
         copyBtn.addEventListener('click', copyResult);
 
-        presetBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const value = parseFloat(btn.dataset.value);
-                setPresetValue(value);
-            });
-        });
-
         // Event Listeners - Change Calculator
         customerAmountInput.addEventListener('input', calculateChange);
         changeClearBtn.addEventListener('click', () => {
             customerAmountInput.value = '';
-            changePresetBtns.forEach(btn => btn.classList.remove('active'));
             calculateChange();
             customerAmountInput.focus();
         });
         copyChangeBtn.addEventListener('click', copyChange);
-
-        changePresetBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const value = parseFloat(btn.dataset.value);
-                setChangePresetValue(value);
-            });
-        });
 
         // Initialize
         convert();
