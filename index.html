@@ -8,60 +8,81 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            /* Mauve Palette - Light Mode */
+            --primary: #8b5cf6;
+            --primary-dark: #6d28d9;
+            --primary-light: #ede9fe;
+            --bg: #fdfcfd;
+            --card-bg: #ffffff;
+            --text: #1e1b4b;
+            --text-light: #6366f1;
+            --border: #e0e7ff;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --change-bg: #f5f3ff;
+            --change-border: #ddd6fe;
         }
 
-        :root {
-            --emerald: #10b981;
-            --emerald-dark: #059669;
-            --emerald-light: #d1fae5;
-            --sand: #f5f0e6;
-            --sand-dark: #e8e0d0;
-            --slate: #1e293b;
-            --slate-light: #475569;
-            --white: #ffffff;
-            --shadow: rgba(0, 0, 0, 0.1);
+        [data-theme="dark"] {
+            /* Mauve Palette - Dark Mode */
+            --primary: #a78bfa;
+            --primary-dark: #c4b5fd;
+            --primary-light: #4c1d95;
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --text: #f9fafb;
+            --text-light: #a5b4fc;
+            --border: #374151;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --change-bg: #2e1065;
+            --change-border: #4c1d95;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, var(--sand) 0%, var(--white) 100%);
+            background-color: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            color: var(--slate);
             line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
+        .container { max-width: 500px; margin: 0 auto; padding: 2rem 1rem; }
 
         header {
             text-align: center;
             margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         header h1 {
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--emerald-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        header p {
-            color: var(--slate-light);
-            font-size: 0.95rem;
+            color: var(--primary-dark);
+            margin: 0;
         }
 
         .converter-card {
-            background: var(--white);
+            background: var(--card-bg);
             border-radius: 1.5rem;
             padding: 2rem;
-            box-shadow: 0 10px 40px var(--shadow);
+            box-shadow: 0 10px 25px var(--shadow);
             margin-bottom: 1.5rem;
         }
 
@@ -72,86 +93,57 @@
             margin-bottom: 1.5rem;
         }
 
-        .converter-header h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--slate);
-        }
-
         .swap-btn {
-            background: var(--emerald-light);
+            background: var(--primary-light);
             border: none;
             width: 40px;
             height: 40px;
             border-radius: 50%;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: var(--primary-dark);
             transition: all 0.3s ease;
-            color: var(--emerald-dark);
+            display: flex; align-items: center; justify-content: center;
         }
 
         .swap-btn:hover {
-            background: var(--emerald);
-            color: var(--white);
+            background: var(--primary);
+            color: white;
             transform: rotate(180deg);
         }
 
-        .swap-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .input-group {
-            margin-bottom: 1.5rem;
-        }
+        .input-group { margin-bottom: 1.5rem; }
 
         .input-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--slate-light);
-            margin-bottom: 0.5rem;
+            display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-light); margin-bottom: 0.5rem;
         }
 
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
 
         .input-wrapper input {
             width: 100%;
-            padding: 1rem 1rem 1rem 1rem;
+            padding: 1rem;
             font-size: 1.5rem;
             font-weight: 600;
-            border: 2px solid var(--sand-dark);
+            border: 2px solid var(--border);
             border-radius: 1rem;
             outline: none;
+            background: var(--card-bg);
+            color: var(--text);
             transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
         }
 
         .input-wrapper input:focus {
-            border-color: var(--emerald);
-            box-shadow: 0 0 0 4px var(--emerald-light);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
         }
 
         .input-wrapper .currency {
-            position: absolute;
-            right: 1rem;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--slate-light);
-            background: var(--sand);
-            padding: 0.5rem 0.75rem;
-            border-radius: 0.5rem;
+            position: absolute; right: 1rem; font-size: 1rem; font-weight: 600; color: var(--text-light);
+            background: var(--border); padding: 0.5rem 0.75rem; border-radius: 0.5rem;
         }
 
-        /* Result Section */
         .result-section {
-            background: var(--emerald-light);
+            background: var(--primary-light);
             border-radius: 1rem;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
@@ -160,259 +152,68 @@
         }
 
         .result-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--emerald-dark);
-            margin-bottom: 0.5rem;
-            text-align: left;
-            direction: ltr;
+            font-size: 0.85rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 0.5rem;
+            text-align: left; direction: ltr;
         }
 
         .result-value {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: var(--emerald-dark);
-            margin-bottom: 1rem;
-            word-break: break-word;
-            direction: ltr;
-            text-align: center;
+            font-size: 2.25rem; font-weight: 700; color: var(--primary-dark);
+            margin-bottom: 1rem; word-break: break-word; direction: ltr; text-align: center;
         }
 
-        .darija-section {
-            background: var(--white);
-            border-radius: 0.75rem;
-            padding: 1.25rem;
-            margin-top: 1rem;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-        }
+        .darija-section { background: var(--card-bg); border-radius: 0.75rem; padding: 1.25rem; }
 
         .darija-text {
             font-family: 'Noto Sans Arabic', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--slate);
-            line-height: 1.4;
-            min-height: 2rem;
-            text-align: center;
+            font-size: 1.3rem; font-weight: 600; color: var(--text);
+            line-height: 1.4; text-align: center;
         }
 
-        .actions {
-            display: flex;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; gap: 0.75rem; }
 
         .action-btn {
-            flex: 1;
-            padding: 0.875rem 1.5rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 0.75rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            flex: 1; padding: 0.875rem 1.5rem; font-size: 0.95rem; font-weight: 600;
+            border: none; border-radius: 0.75rem; cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
         }
 
-        .action-btn.primary {
-            background: var(--emerald);
-            color: var(--white);
-        }
+        .action-btn.primary { background: var(--primary); color: white; }
+        .action-btn.primary:hover { background: var(--primary-dark); }
+        .action-btn.secondary { background: var(--border); color: var(--text); }
 
-        .action-btn.primary:hover {
-            background: var(--emerald-dark);
-        }
-
-        .action-btn.secondary {
-            background: var(--sand);
-            color: var(--slate);
-        }
-
-        .action-btn.secondary:hover {
-            background: var(--sand-dark);
-        }
-
-        .action-btn svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Toast Notification */
+        /* Toast */
         .toast {
-            position: fixed;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--slate);
-            color: var(--white);
-            padding: 0.875rem 1.5rem;
-            border-radius: 0.75rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--text); color: var(--card-bg); padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem; font-size: 0.9rem; opacity: 0; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 0.5rem; z-index: 1000;
         }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        .toast svg {
-            width: 18px;
-            height: 18px;
-            color: var(--emerald);
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            .container {
-                padding: 1rem 0.75rem;
-            }
-
-            .converter-card {
-                padding: 1.5rem;
-            }
-
-            .input-wrapper input {
-                font-size: 1.25rem;
-            }
-
-            .result-value {
-                font-size: 1.5rem;
-            }
-
-            .actions {
-                flex-direction: column;
-            }
-        }
-
-        /* Change Calculator Card */
-        .change-card {
-            border-top: 4px solid var(--emerald);
-            position: relative;
-        }
-
-        .change-badge {
-            background: var(--emerald-light);
-            color: var(--emerald-dark);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 0.25rem 0.75rem;
-            border-radius: 1rem;
-            font-family: 'Noto Sans Arabic', sans-serif;
-        }
-
-        .change-result-section {
-            background: #f0fdf4;
-            border: 2px solid #bbf7d0;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            text-align: right;
-            direction: rtl;
-            transition: all 0.3s ease;
-        }
-
-        .change-result-section.warning {
-            background: #fffbeb;
-            border-color: #fde68a;
-        }
-
-        .change-result-section.exact {
-            background: #f0fdf4;
-            border-color: #86efac;
-        }
-
-        .change-amount-display {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 0.75rem;
-            direction: ltr;
-            margin-bottom: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .change-primary-value {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: var(--emerald-dark);
-        }
-
-        .change-secondary-value {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--slate-light);
-            background: var(--white);
-            padding: 0.25rem 0.75rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--sand-dark);
-        }
-
-        .change-status-msg {
-            text-align: center;
-            font-family: 'Noto Sans Arabic', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            display: none;
-        }
-
-        .change-status-msg.show {
-            display: block;
-        }
-
-        .change-status-msg.warning-text {
-            color: #b45309;
-        }
-
-        .change-status-msg.exact-text {
-            color: var(--emerald-dark);
-        }
-
-        .change-words-box {
-            background: var(--white);
-            border-radius: 0.75rem;
-            padding: 1rem;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        .change-darija-text {
-            font-family: 'Noto Sans Arabic', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--slate);
-            line-height: 1.4;
-            min-height: 2rem;
-            direction: rtl;
-        }
+        /* Change Calc */
+        .change-card { border-top: 4px solid var(--primary); }
+        .change-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 1rem; }
+        .change-result-section { background: var(--change-bg); border: 2px solid var(--change-border); border-radius: 1rem; padding: 1.5rem; }
+        .change-primary-value { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); }
+        .change-words-box { background: var(--card-bg); border-radius: 0.75rem; padding: 1rem; text-align: center; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>💱 DH to Ryal Converter</h1>
-            <p>Convert Moroccan Dirhams to Ryals instantly</p>
+            <h1>💱 حساب</h1>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <svg id="theme-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </button>
         </header>
 
         <div class="converter-card">
             <div class="converter-header">
                 <h2 id="converter-title">Dirhams to Ryals</h2>
-                <button class="swap-btn" id="swap-btn" title="Swap conversion direction">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/>
-                    </svg>
+                <button class="swap-btn" id="swap-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/></svg>
                 </button>
             </div>
-
             <div class="input-group">
                 <label for="amount-input">Amount</label>
                 <div class="input-wrapper">
@@ -420,374 +221,133 @@
                     <span class="currency" id="from-currency">DH</span>
                 </div>
             </div>
-
             <div class="result-section">
                 <div class="result-label">Result / النتيجة</div>
                 <div class="result-value" id="result-value">0 Ryal</div>
-                
-                <div class="darija-section">
-                    <div class="darija-text" id="darija-arabic">-</div>
-                </div>
+                <div class="darija-section"><div class="darija-text" id="darija-arabic">-</div></div>
             </div>
-
             <div class="actions">
-                <button class="action-btn secondary" id="clear-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
-                    </svg>
-                    Clear
-                </button>
-                <button class="action-btn primary" id="copy-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                    </svg>
-                    Copy Result
-                </button>
+                <button class="action-btn secondary" id="clear-btn">مسح</button>
+                <button class="action-btn primary" id="copy-btn">نسخ النتيجة</button>
             </div>
         </div>
 
         <div class="converter-card change-card">
             <div class="converter-header">
-                <h2>Change Calculator / حساب الصرف</h2>
+                <h2>حساب الصرف</h2>
                 <span class="change-badge">الصرف</span>
             </div>
-
             <div class="input-group">
-                <label for="customer-amount-input" id="customer-label">المبلغ المدفوع من الزبون</label>
+                <label for="customer-amount-input" id="customer-label">المبلغ المدفوع</label>
                 <div class="input-wrapper">
                     <input type="number" id="customer-amount-input" placeholder="0" step="0.01" min="0">
                     <span class="currency" id="customer-currency">DH</span>
                 </div>
             </div>
-
             <div class="change-result-section" id="change-result-section">
-                <div class="change-status-msg" id="change-status-msg"></div>
-
-                <div class="change-amount-display" id="change-amount-display" style="display: none;">
-                    <div class="change-primary-value" id="change-ryal-value">0 Ryal</div>
-                    <div class="change-secondary-value" id="change-dh-value">0 DH</div>
-                </div>
-
-                <div class="change-words-box">
-                    <div class="change-darija-text" id="change-darija-text">-</div>
-                </div>
+                <div id="change-status-msg" style="text-align:center; margin-bottom:0.5rem; font-weight:600;"></div>
+                <div id="change-amount-display" style="text-align:center; font-weight:700; font-size:1.5rem; color:var(--primary-dark);"></div>
+                <div class="change-words-box"><div class="change-darija-text" id="change-darija-text">-</div></div>
             </div>
-
             <div class="actions">
-                <button class="action-btn secondary" id="change-clear-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
-                    </svg>
-                    مسح
-                </button>
-                <button class="action-btn primary" id="copy-change-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                    </svg>
-                    نسخ الصرف
-                </button>
+                <button class="action-btn secondary" id="change-clear-btn">مسح</button>
+                <button class="action-btn primary" id="copy-change-btn">نسخ الصرف</button>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-        </svg>
-        <span>Copied to clipboard!</span>
-    </div>
+    <div class="toast" id="toast"><span>تم بنجاح!</span></div>
 
     <script>
-        // State
-        let convertingFromDH = true;
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
 
-        // DOM Elements - Main Converter
+        // Conversion Logic
+        let convertingFromDH = true;
         const amountInput = document.getElementById('amount-input');
+        const customerAmountInput = document.getElementById('customer-amount-input');
         const resultValue = document.getElementById('result-value');
         const darijaArabic = document.getElementById('darija-arabic');
-        const swapBtn = document.getElementById('swap-btn');
-        const clearBtn = document.getElementById('clear-btn');
-        const copyBtn = document.getElementById('copy-btn');
-        const converterTitle = document.getElementById('converter-title');
-        const fromCurrency = document.getElementById('from-currency');
-        const toast = document.getElementById('toast');
-
-        // DOM Elements - Change Calculator
-        const customerAmountInput = document.getElementById('customer-amount-input');
-        const customerLabel = document.getElementById('customer-label');
-        const customerCurrency = document.getElementById('customer-currency');
-        const changeResultSection = document.getElementById('change-result-section');
-        const changeStatusMsg = document.getElementById('change-status-msg');
-        const changeAmountDisplay = document.getElementById('change-amount-display');
-        const changeRyalValue = document.getElementById('change-ryal-value');
-        const changeDhValue = document.getElementById('change-dh-value');
-        const changeDarijaText = document.getElementById('change-darija-text');
-        const changeClearBtn = document.getElementById('change-clear-btn');
-        const copyChangeBtn = document.getElementById('copy-change-btn');
-
-        // Moroccan Darija Numbers - Arabic
+        
         const darijaArabicUnits = ['', 'واحد', 'جوج', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
         const darijaArabicTens = ['', '', 'عشرين', 'تلاتين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'];
         const darijaArabicTeens = ['عشرة', 'حداش', 'طناش', 'تلاتاش', 'أربعتاش', 'خمسطاش', 'سطاش', 'سبعطاش', 'طمنطاش', 'تسعطاش'];
         const darijaArabicHundreds = ['', 'مية', 'مياتين', 'تلت مية', 'أربعمية', 'خمسمية', 'ستمية', 'سبعمية', 'تمنمية', 'تسعمية'];
 
-        // Convert number to Moroccan Darija words (Arabic)
         function numberToDarijaArabic(num) {
-            num = Math.floor(num); // Ryals are usually whole numbers in this context
+            num = Math.floor(num);
             if (num === 0) return 'صفر';
             if (num < 0) return 'ناقص ' + numberToDarijaArabic(Math.abs(num));
-
             if (num < 10) return darijaArabicUnits[num];
-            
-            if (num < 20) {
-                return darijaArabicTeens[num - 10];
-            }
-            
+            if (num < 20) return darijaArabicTeens[num - 10];
             if (num < 100) {
-                const tens = Math.floor(num / 10);
-                const units = num % 10;
-                if (units === 0) return darijaArabicTens[tens];
-                return `${darijaArabicUnits[units]} و ${darijaArabicTens[tens]}`;
+                const tens = Math.floor(num / 10), units = num % 10;
+                return units === 0 ? darijaArabicTens[tens] : `${darijaArabicUnits[units]} و ${darijaArabicTens[tens]}`;
             }
-            
             if (num < 1000) {
-                const hundreds = Math.floor(num / 100);
-                const remainder = num % 100;
-                
-                let hundredWord = darijaArabicHundreds[hundreds];
-                
-                if (remainder === 0) return hundredWord;
-                return `${hundredWord} و ${numberToDarijaArabic(remainder)}`;
+                const hundreds = Math.floor(num / 100), remainder = num % 100;
+                let h = darijaArabicHundreds[hundreds];
+                return remainder === 0 ? h : `${h} و ${numberToDarijaArabic(remainder)}`;
             }
-            
             if (num < 1000000) {
-                const thousands = Math.floor(num / 1000);
-                const remainder = num % 1000;
-                
-                let thousandWord;
-                if (thousands === 1) {
-                    thousandWord = 'ألف';
-                } else if (thousands === 2) {
-                    thousandWord = 'ألفين';
-                } else if (thousands >= 3 && thousands <= 10) {
-                    const thousandsNames = ['', '', '', 'تلتالاف', 'ربعتالاف', 'خمستالاف', 'ستالاف', 'سبعتالاف', 'تمنتالاف', 'تسعتالاف', 'عشرتالاف'];
-                    thousandWord = thousandsNames[thousands];
-                } else {
-                    thousandWord = `${numberToDarijaArabic(thousands)} ألف`;
-                }
-                
-                if (remainder === 0) return thousandWord;
-                // Add "و" naturally
-                return `${thousandWord} و ${numberToDarijaArabic(remainder)}`;
+                const thousands = Math.floor(num / 1000), remainder = num % 1000;
+                let th;
+                if (thousands === 1) th = 'ألف';
+                else if (thousands === 2) th = 'ألفين';
+                else if (thousands <= 10) th = ['', '', '', 'تلتالاف', 'ربعتالاف', 'خمستالاف', 'ستالاف', 'سبعتالاف', 'تمنتالاف', 'تسعتالاف', 'عشرتالاف'][thousands];
+                else th = `${numberToDarijaArabic(thousands)} ألف`;
+                return remainder === 0 ? th : `${th} و ${numberToDarijaArabic(remainder)}`;
             }
-            
-            const millions = Math.floor(num / 1000000);
-            const remainder = num % 1000000;
-            
-            let millionWord;
-            if (millions === 1) {
-                millionWord = 'مليون';
-            } else if (millions === 2) {
-                millionWord = 'مليونين';
-            } else {
-                millionWord = `${numberToDarijaArabic(millions)} مليون`;
-            }
-            
-            if (remainder === 0) return millionWord;
-            return `${millionWord} و ${numberToDarijaArabic(remainder)}`;
+            const millions = Math.floor(num / 1000000), remainder = num % 1000000;
+            let m = (millions === 1) ? 'مليون' : (millions === 2) ? 'مليونين' : `${numberToDarijaArabic(millions)} مليون`;
+            return remainder === 0 ? m : `${m} و ${numberToDarijaArabic(remainder)}`;
         }
 
-        // Format number with commas
-        function formatNumber(num) {
-            return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        }
-
-        // Perform conversion
         function convert() {
             const amount = parseFloat(amountInput.value) || 0;
-            const result = convertingFromDH ? amount * 20 : amount / 20;
-            const toCurrencyLabel = convertingFromDH ? 'Ryal' : 'DH';
-
-            // Update result display
-            resultValue.textContent = `${formatNumber(result)} ${toCurrencyLabel}`;
-
-            // Update Darija text (only for Ryals output or when appropriate)
-            let wordsAmount = convertingFromDH ? result : amount;
-            
-            if (wordsAmount > 0) {
-                darijaArabic.textContent = `${numberToDarijaArabic(wordsAmount)} ريال`;
-            } else {
-                darijaArabic.textContent = '-';
-            }
-
-            // Update change calculator labels based on conversion direction
-            updateChangeCalculatorLabels();
-            
-            // Recalculate change
+            const res = convertingFromDH ? amount * 20 : amount / 20;
+            resultValue.textContent = `${res.toLocaleString()} ${convertingFromDH ? 'Ryal' : 'DH'}`;
+            darijaArabic.textContent = res > 0 ? `${numberToDarijaArabic(res)} ريال` : '-';
             calculateChange();
         }
 
-        // Update change calculator labels based on conversion direction
-        function updateChangeCalculatorLabels() {
-            const isDH = convertingFromDH;
-            const unitLabel = isDH ? 'DH' : 'Ryal';
-            customerCurrency.textContent = unitLabel;
-            customerLabel.textContent = isDH ? 'المبلغ المدفوع من الزبون' : 'المبلغ المدفوع بالريال';
-        }
-
-        // Calculate change
         function calculateChange() {
-            const requiredAmount = parseFloat(amountInput.value) || 0;
-            const customerAmount = parseFloat(customerAmountInput.value) || 0;
-            
-            // If nothing is entered, show idle state
-            if (requiredAmount === 0 && customerAmount === 0) {
-                changeResultSection.classList.remove('warning', 'exact');
-                changeStatusMsg.classList.remove('show');
-                changeAmountDisplay.style.display = 'none';
-                changeDarijaText.textContent = '-';
-                return;
-            }
-
-            // Calculate change in the same unit as the input
-            const changeInInputUnit = customerAmount - requiredAmount;
-            
-            // Convert to both DH and Ryal
-            let changeInDH, changeInRyal;
-            if (convertingFromDH) {
-                changeInDH = changeInInputUnit;
-                changeInRyal = changeInInputUnit * 20;
-            } else {
-                changeInRyal = changeInInputUnit;
-                changeInDH = changeInInputUnit / 20;
-            }
-
-            // Reset classes
-            changeResultSection.classList.remove('warning', 'exact');
-            changeStatusMsg.classList.remove('show', 'warning-text', 'exact-text');
-
-            if (changeInInputUnit < 0) {
-                // Insufficient amount - Warning
-                const missingAmount = Math.abs(changeInInputUnit);
-                const missingInRyal = convertingFromDH ? missingAmount * 20 : missingAmount;
-                const missingInDH = convertingFromDH ? missingAmount : missingAmount / 20;
-                
-                changeResultSection.classList.add('warning');
-                changeStatusMsg.textContent = `⚠️ المبلغ المعطى أقل من المطلوب بـ ${formatNumber(missingInRyal)} ريال (${formatNumber(missingInDH)} درهم)`;
-                changeStatusMsg.classList.add('show', 'warning-text');
-                changeAmountDisplay.style.display = 'none';
-                changeDarijaText.textContent = '-';
-            } else if (changeInInputUnit === 0) {
-                // Exact amount
-                changeResultSection.classList.add('exact');
-                changeStatusMsg.textContent = '✓ المبلغ مضبوط، ما كاينش صرف';
-                changeStatusMsg.classList.add('show', 'exact-text');
-                changeAmountDisplay.style.display = 'none';
-                changeDarijaText.textContent = '-';
-            } else {
-                // Positive change
-                changeAmountDisplay.style.display = 'flex';
-                changeRyalValue.textContent = `${formatNumber(changeInRyal)} Ryal`;
-                changeDhValue.textContent = `${formatNumber(changeInDH)} DH`;
-                
-                // Show Darija words for the change amount in Ryals
-                if (changeInRyal > 0) {
-                    changeDarijaText.textContent = `${numberToDarijaArabic(Math.floor(changeInRyal))} ريال`;
-                } else {
-                    changeDarijaText.textContent = '-';
-                }
+            const req = parseFloat(amountInput.value) || 0, cust = parseFloat(customerAmountInput.value) || 0;
+            const change = cust - req;
+            const msg = document.getElementById('change-status-msg'), disp = document.getElementById('change-amount-display'), dar = document.getElementById('change-darija-text');
+            if(req === 0 && cust === 0) { msg.textContent = ''; disp.style.display = 'none'; dar.textContent = '-'; return; }
+            if(change < 0) { msg.textContent = `⚠️ ناقص ${Math.abs(change).toLocaleString()} ${convertingFromDH ? 'DH' : 'Ryal'}`; disp.style.display = 'none'; dar.textContent = '-'; }
+            else if(change === 0) { msg.textContent = '✓ المبلغ مضبوط'; disp.style.display = 'none'; dar.textContent = '-'; }
+            else { 
+                msg.textContent = 'الصرف:'; disp.style.display = 'block'; 
+                const ryal = convertingFromDH ? change * 20 : change;
+                disp.textContent = `${ryal.toLocaleString()} Ryal`;
+                dar.textContent = `${numberToDarijaArabic(ryal)} ريال`;
             }
         }
 
-        // Show toast notification
-        function showToast(message) {
-            toast.querySelector('span').textContent = message || 'Copied to clipboard!';
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2000);
-        }
-
-        // Copy result to clipboard
-        async function copyResult() {
-            const resultText = resultValue.textContent;
-            const darijaText = darijaArabic.textContent;
-            const fullText = `${resultText} (${darijaText})`;
-            
-            try {
-                await navigator.clipboard.writeText(fullText);
-                showToast('تم نسخ النتيجة!');
-            } catch (err) {
-                const textarea = document.createElement('textarea');
-                textarea.value = fullText;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast('تم نسخ النتيجة!');
-            }
-        }
-
-        // Copy change to clipboard
-        async function copyChange() {
-            const changeText = changeRyalValue.textContent;
-            const dhText = changeDhValue.textContent;
-            const darijaText = changeDarijaText.textContent;
-            const statusText = changeStatusMsg.textContent;
-            
-            let fullText = '';
-            if (changeAmountDisplay.style.display !== 'none') {
-                fullText = `${changeText} / ${dhText} (${darijaText})`;
-            } else {
-                fullText = statusText;
-            }
-            
-            try {
-                await navigator.clipboard.writeText(fullText);
-                showToast('تم نسخ الصرف!');
-            } catch (err) {
-                const textarea = document.createElement('textarea');
-                textarea.value = fullText;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast('تم نسخ الصرف!');
-            }
-        }
-
-        // Swap conversion direction
-        function swapConversion() {
-            convertingFromDH = !convertingFromDH;
-            converterTitle.textContent = convertingFromDH ? 'Dirhams to Ryals' : 'Ryals to Dirhams';
-            fromCurrency.textContent = convertingFromDH ? 'DH' : 'Ryal';
-            convert();
-        }
-
-        // Event Listeners - Main Converter
+        document.getElementById('swap-btn').addEventListener('click', () => { 
+            convertingFromDH = !convertingFromDH; 
+            document.getElementById('converter-title').textContent = convertingFromDH ? 'Dirhams to Ryals' : 'Ryals to Dirhams';
+            document.getElementById('from-currency').textContent = convertingFromDH ? 'DH' : 'Ryal';
+            document.getElementById('customer-currency').textContent = convertingFromDH ? 'DH' : 'Ryal';
+            convert(); 
+        });
         amountInput.addEventListener('input', convert);
-        swapBtn.addEventListener('click', swapConversion);
-        clearBtn.addEventListener('click', () => {
-            amountInput.value = '';
-            customerAmountInput.value = '';
-            convert();
-            amountInput.focus();
-        });
-        copyBtn.addEventListener('click', copyResult);
-
-        // Event Listeners - Change Calculator
         customerAmountInput.addEventListener('input', calculateChange);
-        changeClearBtn.addEventListener('click', () => {
-            customerAmountInput.value = '';
-            calculateChange();
-            customerAmountInput.focus();
-        });
-        copyChangeBtn.addEventListener('click', copyChange);
-
-        // Initialize
-        convert();
+        document.getElementById('clear-btn').addEventListener('click', () => { amountInput.value = ''; customerAmountInput.value = ''; convert(); });
+        document.getElementById('change-clear-btn').addEventListener('click', () => { customerAmountInput.value = ''; calculateChange(); });
+        document.getElementById('copy-btn').addEventListener('click', () => { navigator.clipboard.writeText(resultValue.textContent); });
     </script>
 </body>
 </html>
