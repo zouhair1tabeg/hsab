@@ -208,7 +208,32 @@
         .change-card { border-top: 4px solid var(--primary); }
         .change-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 1rem; font-weight: 600; }
         .change-result-section { background: var(--change-bg); border: 2px solid var(--change-border); border-radius: 1rem; padding: 1.5rem; }
-        .change-primary-value { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); }
+        .change-amount-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.75rem;
+            direction: ltr;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .change-primary-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .change-secondary-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            opacity: 0.8;
+            background: var(--card-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
         .change-words-box { background: var(--card-bg); border-radius: 0.75rem; padding: 1rem; text-align: center; border: 1px solid var(--border); }
     </style>
 </head>
@@ -260,7 +285,12 @@
             </div>
             <div class="change-result-section" id="change-result-section">
                 <div id="change-status-msg" style="text-align:center; margin-bottom:0.5rem; font-weight:600;"></div>
-                <div id="change-amount-display" style="text-align:center; font-weight:700; font-size:1.5rem; color:var(--primary-dark);"></div>
+                
+                <div class="change-amount-display" id="change-amount-display" style="display: none;">
+                    <div class="change-primary-value" id="change-ryal-value">0 Ryal</div>
+                    <div class="change-secondary-value" id="change-dh-value">0 DH</div>
+                </div>
+
                 <div class="change-words-box"><div class="change-darija-text" id="change-darija-text">-</div></div>
             </div>
             <div class="actions">
@@ -344,17 +374,29 @@
             calculateChange();
         }
 
+        function formatNumber(num) {
+            // Format with commas, remove trailing zeros for whole numbers
+            return Number.isInteger(num) ? num.toLocaleString() : num.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        }
+
         function calculateChange() {
             const req = parseFloat(amountInput.value) || 0, cust = parseFloat(customerAmountInput.value) || 0;
             const change = cust - req;
-            const msg = document.getElementById('change-status-msg'), disp = document.getElementById('change-amount-display'), dar = document.getElementById('change-darija-text');
+            const msg = document.getElementById('change-status-msg');
+            const disp = document.getElementById('change-amount-display');
+            const dar = document.getElementById('change-darija-text');
+            const ryalValue = document.getElementById('change-ryal-value');
+            const dhValue = document.getElementById('change-dh-value');
+            
             if(req === 0 && cust === 0) { msg.textContent = ''; disp.style.display = 'none'; dar.textContent = '-'; return; }
             if(change < 0) { msg.textContent = `⚠️ ناقص ${Math.abs(change).toLocaleString()} ${convertingFromDH ? 'DH' : 'Ryal'}`; disp.style.display = 'none'; dar.textContent = '-'; }
             else if(change === 0) { msg.textContent = '✓ المبلغ مضبوط'; disp.style.display = 'none'; dar.textContent = '-'; }
             else { 
-                msg.textContent = 'الصرف:'; disp.style.display = 'block'; 
+                msg.textContent = 'الصرف:'; disp.style.display = 'flex'; 
                 const ryal = convertingFromDH ? change * 20 : change;
-                disp.textContent = `${ryal.toLocaleString()} Ryal`;
+                const dh = convertingFromDH ? change : change / 20;
+                ryalValue.textContent = `${formatNumber(ryal)} Ryal`;
+                dhValue.textContent = `${formatNumber(dh)} DH`;
                 dar.textContent = `${numberToDarijaArabic(ryal)} ريال`;
             }
         }
@@ -384,10 +426,12 @@
         });
 
         document.getElementById('copy-change-btn').addEventListener('click', () => {
-            const disp = document.getElementById('change-amount-display');
+            const ryalValue = document.getElementById('change-ryal-value');
+            const dhValue = document.getElementById('change-dh-value');
             const dar = document.getElementById('change-darija-text');
             const msg = document.getElementById('change-status-msg');
-            let text = disp.style.display !== 'none' ? `${disp.textContent} (${dar.textContent})` : msg.textContent;
+            const disp = document.getElementById('change-amount-display');
+            let text = disp.style.display !== 'none' ? `${ryalValue.textContent} / ${dhValue.textContent} (${dar.textContent})` : msg.textContent;
             navigator.clipboard.writeText(text);
             showToast('تم نسخ الصرف!');
         });
