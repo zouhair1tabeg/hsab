@@ -322,6 +322,108 @@
                 flex-direction: column;
             }
         }
+
+        /* Change Calculator Card */
+        .change-card {
+            border-top: 4px solid var(--emerald);
+            position: relative;
+        }
+
+        .change-badge {
+            background: var(--emerald-light);
+            color: var(--emerald-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        .change-result-section {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: right;
+            direction: rtl;
+            transition: all 0.3s ease;
+        }
+
+        .change-result-section.warning {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .change-result-section.exact {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .change-amount-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.75rem;
+            direction: ltr;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .change-primary-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--emerald-dark);
+        }
+
+        .change-secondary-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--slate-light);
+            background: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--sand-dark);
+        }
+
+        .change-status-msg {
+            text-align: center;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: none;
+        }
+
+        .change-status-msg.show {
+            display: block;
+        }
+
+        .change-status-msg.warning-text {
+            color: #b45309;
+        }
+
+        .change-status-msg.exact-text {
+            color: var(--emerald-dark);
+        }
+
+        .change-words-box {
+            background: var(--white);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .change-darija-text {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--slate);
+            line-height: 1.4;
+            min-height: 2rem;
+            direction: rtl;
+        }
     </style>
 </head>
 <body>
@@ -384,6 +486,57 @@
                 </button>
             </div>
         </div>
+
+        <div class="converter-card change-card">
+            <div class="converter-header">
+                <h2>Change Calculator / حساب الصرف</h2>
+                <span class="change-badge">الصرف</span>
+            </div>
+
+            <div class="input-group">
+                <label for="customer-amount-input" id="customer-label">المبلغ المدفوع من الزبون</label>
+                <div class="input-wrapper">
+                    <input type="number" id="customer-amount-input" placeholder="0" step="0.01" min="0">
+                    <span class="currency" id="customer-currency">DH</span>
+                </div>
+            </div>
+
+            <div class="presets">
+                <button class="preset-btn change-preset-btn" data-value="20">20</button>
+                <button class="preset-btn change-preset-btn" data-value="50">50</button>
+                <button class="preset-btn change-preset-btn" data-value="100">100</button>
+                <button class="preset-btn change-preset-btn" data-value="200">200</button>
+            </div>
+
+            <div class="change-result-section" id="change-result-section">
+                <div class="change-status-msg" id="change-status-msg"></div>
+
+                <div class="change-amount-display" id="change-amount-display" style="display: none;">
+                    <div class="change-primary-value" id="change-ryal-value">0 Ryal</div>
+                    <div class="change-secondary-value" id="change-dh-value">0 DH</div>
+                </div>
+
+                <div class="change-words-box">
+                    <div class="change-darija-text" id="change-darija-text">-</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="action-btn secondary" id="change-clear-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                    مسح
+                </button>
+                <button class="action-btn primary" id="copy-change-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                    </svg>
+                    نسخ الصرف
+                </button>
+            </div>
+        </div>
     </div>
 
     <div class="toast" id="toast">
@@ -397,7 +550,7 @@
         // State
         let convertingFromDH = true;
 
-        // DOM Elements
+        // DOM Elements - Main Converter
         const amountInput = document.getElementById('amount-input');
         const resultValue = document.getElementById('result-value');
         const darijaArabic = document.getElementById('darija-arabic');
@@ -408,6 +561,20 @@
         const fromCurrency = document.getElementById('from-currency');
         const presetBtns = document.querySelectorAll('.preset-btn');
         const toast = document.getElementById('toast');
+
+        // DOM Elements - Change Calculator
+        const customerAmountInput = document.getElementById('customer-amount-input');
+        const customerLabel = document.getElementById('customer-label');
+        const customerCurrency = document.getElementById('customer-currency');
+        const changeResultSection = document.getElementById('change-result-section');
+        const changeStatusMsg = document.getElementById('change-status-msg');
+        const changeAmountDisplay = document.getElementById('change-amount-display');
+        const changeRyalValue = document.getElementById('change-ryal-value');
+        const changeDhValue = document.getElementById('change-dh-value');
+        const changeDarijaText = document.getElementById('change-darija-text');
+        const changeClearBtn = document.getElementById('change-clear-btn');
+        const copyChangeBtn = document.getElementById('copy-change-btn');
+        const changePresetBtns = document.querySelectorAll('.change-preset-btn');
 
         // Moroccan Darija Numbers - Arabic
         const darijaArabicUnits = ['', 'واحد', 'جوج', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
@@ -496,8 +663,6 @@
             resultValue.textContent = `${formatNumber(result)} ${toCurrencyLabel}`;
 
             // Update Darija text (only for Ryals output or when appropriate)
-            // If converting to DH, we still might want the Ryal amount in words if that's the goal of the app
-            // But usually, people want to know "How much is this in Ryal words?"
             let wordsAmount = convertingFromDH ? result : amount;
             
             if (wordsAmount > 0) {
@@ -505,10 +670,99 @@
             } else {
                 darijaArabic.textContent = '-';
             }
+
+            // Update change calculator labels based on conversion direction
+            updateChangeCalculatorLabels();
+            
+            // Recalculate change
+            calculateChange();
+        }
+
+        // Update change calculator labels based on conversion direction
+        function updateChangeCalculatorLabels() {
+            const isDH = convertingFromDH;
+            const unitLabel = isDH ? 'DH' : 'Ryal';
+            customerCurrency.textContent = unitLabel;
+            customerLabel.textContent = isDH ? 'المبلغ المدفوع من الزبون' : 'المبلغ المدفوع بالريال';
+            
+            // Update presets to match the current mode
+            // Banknotes: 20 DH, 50 DH, 100 DH, 200 DH
+            const dhValues = [20, 50, 100, 200];
+            changePresetBtns.forEach((btn, index) => {
+                const dhVal = dhValues[index];
+                const value = isDH ? dhVal : dhVal * 20;
+                btn.dataset.value = value;
+                btn.textContent = `${formatNumber(value)} ${unitLabel}`;
+            });
+        }
+
+        // Calculate change
+        function calculateChange() {
+            const requiredAmount = parseFloat(amountInput.value) || 0;
+            const customerAmount = parseFloat(customerAmountInput.value) || 0;
+            
+            // If nothing is entered, show idle state
+            if (requiredAmount === 0 && customerAmount === 0) {
+                changeResultSection.classList.remove('warning', 'exact');
+                changeStatusMsg.classList.remove('show');
+                changeAmountDisplay.style.display = 'none';
+                changeDarijaText.textContent = '-';
+                return;
+            }
+
+            // Calculate change in the same unit as the input
+            const changeInInputUnit = customerAmount - requiredAmount;
+            
+            // Convert to both DH and Ryal
+            let changeInDH, changeInRyal;
+            if (convertingFromDH) {
+                changeInDH = changeInInputUnit;
+                changeInRyal = changeInInputUnit * 20;
+            } else {
+                changeInRyal = changeInInputUnit;
+                changeInDH = changeInInputUnit / 20;
+            }
+
+            // Reset classes
+            changeResultSection.classList.remove('warning', 'exact');
+            changeStatusMsg.classList.remove('show', 'warning-text', 'exact-text');
+
+            if (changeInInputUnit < 0) {
+                // Insufficient amount - Warning
+                const missingAmount = Math.abs(changeInInputUnit);
+                const missingInRyal = convertingFromDH ? missingAmount * 20 : missingAmount;
+                const missingInDH = convertingFromDH ? missingAmount : missingAmount / 20;
+                
+                changeResultSection.classList.add('warning');
+                changeStatusMsg.textContent = `⚠️ المبلغ المعطى أقل من المطلوب بـ ${formatNumber(missingInRyal)} ريال (${formatNumber(missingInDH)} درهم)`;
+                changeStatusMsg.classList.add('show', 'warning-text');
+                changeAmountDisplay.style.display = 'none';
+                changeDarijaText.textContent = '-';
+            } else if (changeInInputUnit === 0) {
+                // Exact amount
+                changeResultSection.classList.add('exact');
+                changeStatusMsg.textContent = '✓ المبلغ مضبوط، ما كاينش صرف';
+                changeStatusMsg.classList.add('show', 'exact-text');
+                changeAmountDisplay.style.display = 'none';
+                changeDarijaText.textContent = '-';
+            } else {
+                // Positive change
+                changeAmountDisplay.style.display = 'flex';
+                changeRyalValue.textContent = `${formatNumber(changeInRyal)} Ryal`;
+                changeDhValue.textContent = `${formatNumber(changeInDH)} DH`;
+                
+                // Show Darija words for the change amount in Ryals
+                if (changeInRyal > 0) {
+                    changeDarijaText.textContent = `${numberToDarijaArabic(Math.floor(changeInRyal))} ريال`;
+                } else {
+                    changeDarijaText.textContent = '-';
+                }
+            }
         }
 
         // Show toast notification
-        function showToast() {
+        function showToast(message) {
+            toast.querySelector('span').textContent = message || 'Copied to clipboard!';
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
@@ -523,7 +777,7 @@
             
             try {
                 await navigator.clipboard.writeText(fullText);
-                showToast();
+                showToast('تم نسخ النتيجة!');
             } catch (err) {
                 const textarea = document.createElement('textarea');
                 textarea.value = fullText;
@@ -531,7 +785,35 @@
                 textarea.select();
                 document.execCommand('copy');
                 document.body.removeChild(textarea);
-                showToast();
+                showToast('تم نسخ النتيجة!');
+            }
+        }
+
+        // Copy change to clipboard
+        async function copyChange() {
+            const changeText = changeRyalValue.textContent;
+            const dhText = changeDhValue.textContent;
+            const darijaText = changeDarijaText.textContent;
+            const statusText = changeStatusMsg.textContent;
+            
+            let fullText = '';
+            if (changeAmountDisplay.style.display !== 'none') {
+                fullText = `${changeText} / ${dhText} (${darijaText})`;
+            } else {
+                fullText = statusText;
+            }
+            
+            try {
+                await navigator.clipboard.writeText(fullText);
+                showToast('تم نسخ الصرف!');
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = fullText;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('تم نسخ الصرف!');
             }
         }
 
@@ -544,7 +826,7 @@
             convert();
         }
 
-        // Set preset value
+        // Set preset value for main converter
         function setPresetValue(value) {
             amountInput.value = value;
             presetBtns.forEach(btn => {
@@ -553,12 +835,23 @@
             convert();
         }
 
-        // Event Listeners
+        // Set preset value for change calculator
+        function setChangePresetValue(value) {
+            customerAmountInput.value = value;
+            changePresetBtns.forEach(btn => {
+                btn.classList.toggle('active', parseFloat(btn.dataset.value) === value);
+            });
+            calculateChange();
+        }
+
+        // Event Listeners - Main Converter
         amountInput.addEventListener('input', convert);
         swapBtn.addEventListener('click', swapConversion);
         clearBtn.addEventListener('click', () => {
             amountInput.value = '';
+            customerAmountInput.value = '';
             presetBtns.forEach(btn => btn.classList.remove('active'));
+            changePresetBtns.forEach(btn => btn.classList.remove('active'));
             convert();
             amountInput.focus();
         });
@@ -568,6 +861,23 @@
             btn.addEventListener('click', () => {
                 const value = parseFloat(btn.dataset.value);
                 setPresetValue(value);
+            });
+        });
+
+        // Event Listeners - Change Calculator
+        customerAmountInput.addEventListener('input', calculateChange);
+        changeClearBtn.addEventListener('click', () => {
+            customerAmountInput.value = '';
+            changePresetBtns.forEach(btn => btn.classList.remove('active'));
+            calculateChange();
+            customerAmountInput.focus();
+        });
+        copyChangeBtn.addEventListener('click', copyChange);
+
+        changePresetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const value = parseFloat(btn.dataset.value);
+                setChangePresetValue(value);
             });
         });
 
